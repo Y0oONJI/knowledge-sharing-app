@@ -1,5 +1,5 @@
 import { ArrowLeft, MessageCircle, ChevronRight } from "lucide-react";
-import { useNavigate, useParams } from "react-router";
+import { useNavigate, useParams, useSearchParams } from "react-router";
 
 const articleData: Record<string, {
   id: number;
@@ -12,6 +12,7 @@ const articleData: Record<string, {
   summaryPoints: string[];
   sourceCount: number;
   commentCount: number;
+  quiz?: { question: string; answer: string };
 }> = {
   "1": {
     id: 1,
@@ -44,6 +45,10 @@ const articleData: Record<string, {
     ],
     sourceCount: 58,
     commentCount: 214,
+    quiz: {
+      question: "2026년 상반기 IMF 글로벌 성장률 전망치는?",
+      answer: "3.1%입니다. 전년 대비 소폭 하락한 수치로, 금리 인하 기조와 AI 투자 확대가 주요 변수로 꼽힙니다.",
+    },
   },
   "3": {
     id: 3,
@@ -60,6 +65,10 @@ const articleData: Record<string, {
     ],
     sourceCount: 31,
     commentCount: 156,
+    quiz: {
+      question: "양자컴퓨터는 기존 컴퓨터보다 항상 빠를까요?",
+      answer: "아닙니다. 양자컴퓨터는 특정 연산(암호화, 시뮬레이션 등)에서만 압도적으로 빠르며, 일반 연산에서는 기존 컴퓨터가 더 효율적입니다.",
+    },
   },
   "4": {
     id: 4,
@@ -92,12 +101,18 @@ const articleData: Record<string, {
     ],
     sourceCount: 66,
     commentCount: 423,
+    quiz: {
+      question: "COP31 2035년 탄소 감축 목표치는?",
+      answer: "50%입니다. 주요 20개국이 2035년까지 탄소 배출을 50% 감축하는 목표에 서명했으며, 1,000억 달러 기후 펀드도 조성됩니다.",
+    },
   },
 };
 
 export function ArticleDetail() {
   const navigate = useNavigate();
   const { id } = useParams<{ id: string }>();
+  const [searchParams] = useSearchParams();
+  const isQuiz = searchParams.get("quiz") === "true";
   const article = id ? articleData[id] : null;
 
   if (!article) {
@@ -119,6 +134,16 @@ export function ArticleDetail() {
 
       <div className="flex-1 overflow-auto">
         <div className="px-6 pt-5 pb-10">
+          {isQuiz && article.quiz && (
+            <div className="bg-gray-900 rounded-2xl p-4 mb-5">
+              <p className="text-[10px] text-orange-400 font-semibold mb-2">Q. {article.quiz.question}</p>
+              <div className="flex gap-2">
+                <span className="text-orange-400 font-bold text-sm mt-0.5">A.</span>
+                <p className="text-white text-sm leading-relaxed">{article.quiz.answer}</p>
+              </div>
+            </div>
+          )}
+
           <div className="flex flex-wrap gap-1.5 mb-4">
             {article.tags.map((tag) => (
               <span

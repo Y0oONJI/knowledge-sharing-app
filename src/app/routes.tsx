@@ -5,6 +5,7 @@ import { Dashboard } from "./components/Dashboard";
 import { ArticleList } from "./components/ArticleList";
 import { MyPage } from "./components/MyPage";
 import { ArticleDetail } from "./components/ArticleDetail";
+import { Briefing } from "./components/Briefing";
 
 export const router = createBrowserRouter([
   {
@@ -17,5 +18,9 @@ export const router = createBrowserRouter([
       { path: "mypage", Component: MyPage },
       { path: "article/:id", Component: ArticleDetail },
     ],
+  },
+  {
+    path: "/briefing",
+    Component: Briefing,
   },
 ]);
